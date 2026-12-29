@@ -1,0 +1,30 @@
+# Optional backend-only blueprint. Supply an existing database and migrate before release.
+services:
+  - type: web
+    name: pingo-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    autoDeployTrigger: "off"
+    buildCommand: bash build.sh
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.16"
+      - key: DEBUG
+        value: "false"
+      - key: TRUST_PROXY_HTTPS
+        value: "true"
+      - key: DEMO_MODE
+        value: "false"
+      - key: SECRET_KEY
+        sync: false
+      - key: HANDOVER_SECRET
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false

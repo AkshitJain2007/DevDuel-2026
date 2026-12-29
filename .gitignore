@@ -1,0 +1,64 @@
+# Operating system, editors and local settings
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local configuration, key material and private exports
+.env
+.env.*
+*.env
+!.env.example
+.envrc
+.secrets/
+secrets/
+credentials/
+credentials*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+.pgpass
+.netrc
+
+# Python and test artifacts
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.coverage*
+coverage.xml
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+
+# Local databases, uploads, logs and collected static files
+*.sqlite3*
+*.db
+*.dump
+*.sql.gz
+pgdata/
+*.log
+backend/staticfiles/
+backend/media/
+
+# Frontend dependencies and build outputs
+node_modules/
+coverage/
+.next/
+.nuxt/
+.output/
+.vite/
+.parcel-cache/
+*.tsbuildinfo

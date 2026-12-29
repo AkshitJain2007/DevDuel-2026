@@ -1,0 +1,23 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+  {% if action == "resolve_report" %}
+    <p>Report <strong>{{ target.pk }}</strong> · {{ target.get_reason_display }}</p>
+    <p>Quest {{ target.quest_id }} · {{ target.opened_status }} · Assignment {{ target.assignment_id }}</p>
+    <p>Dismissal rechecks deadlines. Completed work retains its history.
+       Only documented return or delivery can close collected custody.</p>
+  {% else %}
+    <p>Deactivate <strong>{{ target.alias }}</strong> ({{ target.pk }})?</p>
+    <p>Access will stop. Assignments and outstanding custody remain in place.</p>
+  {% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="{{ action }}">
+    <input type="hidden" name="{{ checkbox }}" value="{{ target.pk }}">
+    <input type="hidden" name="confirm" value="yes">
+    {{ form.as_p }}
+    <div class="submit-row">
+      <input type="submit" value="Confirm decision" class="default">
+      <a href="{{ request.get_full_path }}">Back without changes</a>
+    </div>
+  </form>
+{% endblock %}
